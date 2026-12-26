@@ -133,12 +133,13 @@ footer b{color:#fff}
 footer small{display:block;margin-top:4px;color:#7fa6ba}
 
 /* ---------- Phone preview ---------- */
-.phone-stage{padding:34px 16px 50px;display:flex;flex-direction:column;align-items:center;gap:16px;background:radial-gradient(700px 420px at 50% 0%,#d8f2f8,transparent)}
-.phone-note{color:var(--muted);font-weight:600;font-size:13.5px;text-align:center;max-width:520px}
-.phone{width:min(392px,94vw);background:#0b1622;border-radius:48px;padding:12px;box-shadow:var(--shadow-lg)}
-.phone-screen{background:var(--mist);border-radius:38px;overflow:hidden;height:780px;max-height:86vh;display:flex;flex-direction:column;position:relative}
-.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#0b1622;border-radius:999px;z-index:5}
-.phone-scroll{overflow-y:auto;flex:1;padding-bottom:14px;scrollbar-width:none}
+.phone-stage{height:calc(100dvh - var(--bar-h,64px));min-height:600px;padding:12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(760px 460px at 50% 0%,#d8f2f8,transparent)}
+.phone{height:min(980px,calc(100dvh - var(--bar-h,64px) - 24px));min-height:576px;aspect-ratio:9/19.5;max-width:96vw;background:#0b1622;border-radius:52px;padding:11px;box-shadow:var(--shadow-lg);margin:0 auto}
+.phone-screen{background:var(--mist);border-radius:42px;overflow:hidden;height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:23px;background:#0b1622;border-radius:999px;z-index:8;pointer-events:none}
+.phone-status{position:absolute;top:0;left:0;right:0;height:36px;z-index:7;display:flex;align-items:center;justify-content:space-between;padding:8px 28px 0;color:#fff;font-size:13px;font-weight:800;pointer-events:none;text-shadow:0 1px 6px rgba(3,22,40,.35)}
+.phone-status .ps-icons{display:flex;align-items:center;gap:6px}
+.phone-scroll{overflow-y:auto;flex:1;min-height:0;padding-bottom:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .phone-scroll::-webkit-scrollbar{display:none}
 .m-head{background:linear-gradient(135deg,var(--navy),#0a4a6e);color:#fff;padding:44px 18px 18px;border-radius:0 0 26px 26px}
 .m-head small{color:#9fc9dc;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase}
@@ -162,7 +163,7 @@ footer small{display:block;margin-top:4px;color:#7fa6ba}
 .m-card .price b{font-size:15.5px}
 .m-card .add-btn{padding:8px 15px;font-size:12.5px}
 .m-card .stepper button{width:28px;height:32px}
-.bottom-nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.bottom-nav{flex:none;display:flex;background:#fff;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
 .bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#8fb0c1;position:relative;padding:4px 0}
 .bottom-nav button.active{color:var(--electric)}
 .bottom-nav .count-badge{top:-4px;right:calc(50% - 24px)}
@@ -307,6 +308,19 @@ td small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
 #toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:9px;align-items:center;width:min(430px,92vw);pointer-events:none}
 .toast{background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;padding:13px 18px;border-radius:14px;box-shadow:var(--shadow-lg);display:flex;gap:10px;align-items:center;animation:pop .25s;text-align:center}
 .toast .dot{width:9px;height:9px;border-radius:50%;background:var(--aqua);flex:none}
+/* Overlays opened from the Mobile App view live inside the phone screen */
+.phone-screen .scrim{position:absolute;z-index:40}
+.phone-screen .drawer{position:absolute;top:0;right:0;bottom:0;width:100%;z-index:50;box-shadow:none}
+.phone-screen .drawer-head{padding-top:30px}
+.phone-screen .modal{position:absolute;inset:0;z-index:55;padding:0;align-items:stretch;justify-content:stretch}
+.phone-screen .modal-card{width:100%;height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;animation:phoneSheet .28s cubic-bezier(.2,.8,.25,1)}
+@keyframes phoneSheet{from{opacity:.4;transform:translateY(26px)}to{opacity:1;transform:none}}
+.phone-screen .modal-head{padding-top:32px}
+.phone-screen .modal-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.phone-screen .choice-grid{grid-template-columns:1fr}
+.phone-screen .field-row{grid-template-columns:1.25fr .75fr}
+#toasts.in-phone{position:absolute;bottom:92px;left:50%;width:calc(100% - 28px);z-index:70}
+#toasts.in-phone .toast{font-size:12.5px;padding:11px 14px;border-radius:12px;width:100%;justify-content:center}
 .view{display:none}
 .view.active{display:block;animation:fade .3s}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -323,6 +337,14 @@ td small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
   .price-row{flex-wrap:wrap}
   .card .add-btn{padding:9px 14px}
   .card .stepper button{width:30px}
+}
+@media(max-width:640px){
+  .phone-stage{height:calc(100dvh - var(--bar-h,110px));min-height:0;padding:0}
+  .phone{width:100%;height:100%;min-height:0;max-width:none;aspect-ratio:auto;padding:0;border-radius:0;box-shadow:none}
+  .phone-screen{border-radius:0}
+  .notch{display:none}
+  .phone-status{padding:6px 22px 0}
+  .phone-screen .drawer-head,.phone-screen .modal-head{padding-top:22px}
 }
 </style>
 </head>
@@ -428,10 +450,10 @@ td small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
 <!-- ===== Mobile app preview ===== -->
 <main id="view-mobile" class="view">
   <div class="phone-stage">
-    <p class="phone-note">The same store as a mobile app — same cart, same orders, synced live with the website and admin.</p>
     <div class="phone">
-      <div class="phone-screen">
+      <div class="phone-screen" id="phoneScreen">
         <div class="notch"></div>
+        <div class="phone-status" aria-hidden="true"><span id="phoneClock">9:41</span><span class="ps-icons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".45"/></svg><svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0M4 7a6.5 6.5 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 27 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3.2" stroke="currentColor" opacity=".55" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M24.5 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".55"/></svg></span></div>
         <div class="phone-scroll" id="phoneScroll">
           <div class="m-head">
             <small>Deliver to · Bengaluru 560001</small>
@@ -587,7 +609,7 @@ function loadState(){
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 state = loadState();
 
-var ui = { view:'customer', pill:'All', tile:null, search:'', sort:'popular',
+var ui = { view:'customer', overlayContext:'page', pill:'All', tile:null, search:'', sort:'popular',
            delivery:'porter', payment:'razorpay', slot:'Today, 6–8 PM', trackId:null,
            form:{ name:'Priya Nair', phone:'+91 98450 22134', city:'Bengaluru',
                   addr:'14, 100 Feet Road, Indiranagar, Bengaluru 560038' } };
@@ -611,10 +633,39 @@ function bill(deliveryKey){
            total: Math.round(subtotal-discount+fee+gst) };
 }
 function toast(msg){
+  placeToasts();
   var t = document.createElement('div'); t.className='toast';
   t.innerHTML = '<span class="dot"></span>' + esc(msg);
   $('#toasts').appendChild(t);
   setTimeout(function(){ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(function(){t.remove();},320); }, 2600);
+}
+/* Overlays follow where they were opened from: inside the phone for the
+   Mobile App view, full-page for Customer Website / Admin. */
+function placeOverlays(context){
+  ui.overlayContext = context;
+  var target = context==='mobile' ? document.getElementById('phoneScreen') : document.body;
+  ['scrim','cartDrawer','checkoutModal','ordersModal'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.classList.toggle('in-phone', context==='mobile');
+    target.appendChild(el);
+  });
+  placeToasts();
+}
+function placeToasts(){
+  var box = document.getElementById('toasts');
+  var inPhone = ui.view==='mobile';
+  box.classList.toggle('in-phone', inPhone);
+  (inPhone ? document.getElementById('phoneScreen') : document.body).appendChild(box);
+}
+function contextOf(el){ return el && el.closest && el.closest('#view-mobile') ? 'mobile' : 'page'; }
+function setBarHeight(){
+  var bar = document.querySelector('.demobar');
+  if(bar) document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+}
+function setPhoneClock(){
+  var el = document.getElementById('phoneClock'); if(!el) return;
+  var d = new Date(), h = d.getHours()%12; if(h===0) h=12;
+  el.textContent = h + ':' + ('0'+d.getMinutes()).slice(-2);
 }
 var __uid = 0;
 function artSVG(p){
@@ -839,7 +890,8 @@ function trackingHTML(o){
     + '<div class="rider"><span class="avatar">RK</span><div><b>Ramesh K. · your delivery partner</b><small>'+esc(o.partner)+' · '+esc(eta)+'</small></div>'
     + '<button class="call" data-call-rider>Call</button></div>';
 }
-function openOrders(trackId){
+function openOrders(trackId, context){
+  if(context) placeOverlays(context);
   if(trackId) ui.trackId = trackId;
   renderOrdersModal();
   $('#ordersModal').classList.add('open');
@@ -953,7 +1005,7 @@ document.addEventListener('click', function(e){
     ui.pill='All'; ui.tile=null; ui.search='';
     $('#searchInput').value=''; $('#mSearchInput').value=''; renderStore();
   }
-  else if(t.hasAttribute('data-open-cart')){ renderCart(); $('#cartDrawer').classList.add('open'); $('#scrim').classList.add('open'); }
+  else if(t.hasAttribute('data-open-cart')){ placeOverlays(contextOf(t)); renderCart(); $('#cartDrawer').classList.add('open'); $('#scrim').classList.add('open'); }
   else if(t.hasAttribute('data-close-cart')){ closeCart(); }
   else if(t.dataset.closeModal){ document.getElementById(t.dataset.closeModal).classList.remove('open'); }
 });
@@ -974,6 +1026,10 @@ document.querySelectorAll('.tab').forEach(function(tab){
     ['customer','mobile','admin'].forEach(function(v){
       document.getElementById('view-'+v).classList.toggle('active', v===ui.view);
     });
+    closeCart();
+    document.querySelectorAll('.modal.open').forEach(function(m){m.classList.remove('open');});
+    placeOverlays(ui.view==='mobile' ? 'mobile' : 'page');
+    setBarHeight();
     window.scrollTo({top:0, behavior:'smooth'});
   });
 });
@@ -987,7 +1043,7 @@ function bindSearch(id, other){
 bindSearch('searchInput','mSearchInput');
 bindSearch('mSearchInput','searchInput');
 $('#sortSel').addEventListener('change', function(e){ ui.sort=e.target.value; renderStore(); });
-$('#myOrdersBtn').addEventListener('click', function(){ openOrders(state.orders.length?state.orders[0].id:null); });
+$('#myOrdersBtn').addEventListener('click', function(){ openOrders(state.orders.length?state.orders[0].id:null, 'page'); });
 document.querySelector('[data-scroll-shop]').addEventListener('click', function(){
   document.getElementById('shop').scrollIntoView({behavior:'smooth'});
 });
@@ -998,13 +1054,14 @@ document.querySelector('[data-coupon-demo]').addEventListener('click', function(
   if(cartCount()===0){ toast('Add an item first — FRESH20 is ready at checkout'); }
   state.coupon='FRESH20'; saveState(); renderCart();
   if(cartCount()>0) toast('FRESH20 applied — 20% off at checkout');
+  placeOverlays('page');
   $('#cartDrawer').classList.add('open'); $('#scrim').classList.add('open');
 });
 document.querySelectorAll('[data-mnav]').forEach(function(b){
   b.addEventListener('click', function(){
     document.querySelectorAll('[data-mnav]').forEach(function(x){x.classList.remove('active');});
     b.classList.add('active');
-    if(b.dataset.mnav==='orders') openOrders(state.orders.length?state.orders[0].id:null);
+    if(b.dataset.mnav==='orders') openOrders(state.orders.length?state.orders[0].id:null, 'mobile');
     if(b.dataset.mnav==='search') $('#mSearchInput').focus();
     if(b.dataset.mnav==='home') $('#phoneScroll').scrollTop = 0;
   });
@@ -1019,7 +1076,7 @@ $('#resetBtn').addEventListener('click', function(){
 });
 
 /* ---------- add product ---------- */
-$('#addProductBtn').addEventListener('click', function(){ $('#productModal').classList.add('open'); });
+$('#addProductBtn').addEventListener('click', function(){ placeOverlays('page'); $('#productModal').classList.add('open'); });
 $('#saveProductBtn').addEventListener('click', function(){
   var name = $('#npName').value.trim();
   var price = parseFloat($('#npPrice').value), mrp = parseFloat($('#npMrp').value);
@@ -1041,6 +1098,8 @@ $('#saveProductBtn').addEventListener('click', function(){
   toast(name+' is now live in the store');
 });
 
+setBarHeight(); setPhoneClock(); setInterval(setPhoneClock, 30000);
+window.addEventListener('resize', setBarHeight);
 renderAll();
 </script>
 </body>
