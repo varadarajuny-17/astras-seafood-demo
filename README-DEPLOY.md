@@ -1,7 +1,8 @@
 # DemoStore Fresh Seafood — Deployment Guide
 
-Interactive demo by **Astras AI**. One single file (`index.html`) — no build step,
-no server code. It works by double-clicking it, and on any static hosting.
+Interactive demo by **Astras AI**. A single file (`index.html`) with all product photos
+embedded inside it — no `images/` folder, no build step, no server code.
+It works by double-clicking it, and on any static hosting.
 Customer Website, Mobile App Preview and Admin Dashboard are all in the same
 page and share one live state, so an order placed as a customer appears in
 Admin instantly, and changing its status in Admin updates customer tracking.
@@ -18,7 +19,8 @@ the sample products and orders.
 
 1. Create a free account at [vercel.com](https://vercel.com) (sign in with GitHub).
 2. Create a GitHub repository (for example `seafood-delivery-demo`) and put
-   **`index.html` at the root of the repo** — not inside a folder.
+   **`index.html` at the root of the repo** — not inside a folder. That one file
+   is the whole demo, photos included; no images folder is needed.
    You can also add `vercel.json` and this README; they do no harm.
 3. In Vercel, click **Add New → Project**.
 4. **Import** your GitHub repository.
@@ -87,6 +89,8 @@ Everything lives in `index.html`. Open it in any text editor (VS Code is fine):
 - **Coupons:** find `var COUPONS` to change codes and discount percentages.
 - **Free-delivery limit:** find `var FREE_ABOVE = 999`.
 - **City:** search for `Bengaluru` and replace with the client's city.
+- **Photos:** product and hero photos are embedded in `index.html` (search for
+  `var IMAGES`), so there is no separate images folder to upload or keep in sync.
 
 After editing, if the demo was opened before in your browser, click
 **Reset Demo** once so the new sample data loads (the demo remembers its
